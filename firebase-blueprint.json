@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Tire product in the main shop",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "brand": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "season": { "type": "string" },
+        "size": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "price", "brand", "size"]
+    },
+    "MarketplaceListing": {
+      "title": "Marketplace Listing",
+      "description": "Tire listed by third-party sellers",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "brand": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "size": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "sellerPhone": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "price", "sellerName", "sellerPhone"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["customerName", "phone", "items"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Admin configuration",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "List of shop products"
+    },
+    "/marketplace/{listingId}": {
+      "schema": "MarketplaceListing",
+      "description": "List of marketplace products"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "List of user orders"
+    },
+    "/admins/{adminId}": {
+      "schema": "Admin",
+      "description": "List of admins"
+    }
+  }
+}
